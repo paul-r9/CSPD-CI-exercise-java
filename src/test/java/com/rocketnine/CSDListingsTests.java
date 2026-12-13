@@ -14,8 +14,6 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Making an innocuous change to confirm that ADO build kicks off
-
 class CSDListingsTests {
     WebDriver driver;
 //    WebDriver staticDriver;

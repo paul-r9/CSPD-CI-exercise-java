@@ -53,6 +53,16 @@ class CSDListingsTests {
         assertFalse(certifiedScrumDeveloper, "we should not be offering public Cat Yoga class");
     }
 
+    // Testing in this manner matches a string, not an actual class instance
+    @Test
+    @Timeout(value = 60, unit = SECONDS)
+    @Disabled
+    void KanbanCourse_ShouldBeNOTListed() {
+        String pageSource = driver.getPageSource();
+        boolean certifiedScrumDeveloper = Objects.requireNonNull(pageSource).contains("Scrum Better with Kanban");
+        assertFalse(certifiedScrumDeveloper, "Should not locate Scrum Better with Kanban - none are offered right now");
+    }
+
     @Test
     @Timeout(value = 60, unit = SECONDS)
     void allCoursesPaulOffers_ShouldBeListed() {
@@ -65,15 +75,15 @@ class CSDListingsTests {
 // confirm ADO build passes with a green check
 //        boolean advanced = pageSource.contains("Advanced Certified Scrum Developer");
 //        assertTrue(advanced, "Could not locate Advanced Certified Scrum Developer");
-//
-//        boolean bdd = pageSource.contains("\"Behavior-Driven Development");
-//        assertTrue(bdd, "Could not locate BDD class");
-//
+
+        boolean bdd = pageSource.contains("\"Behavior-Driven Development");
+        assertTrue(bdd, "Could not locate BDD class");
+
 //        boolean lean = pageSource.contains(":\"Lean Software Develop");
 //        assertTrue(lean, "Could not locate Lean SW class");
-//
-//        boolean cspd = pageSource.contains(":\"Certified Scrum Professional Developer");
-//        assertTrue(cspd, "Could not locate CSP-D class");
+
+        boolean cspd = pageSource.contains(":\"Certified Scrum Professional Developer");
+        assertTrue(cspd, "Could not locate CSP-D class");
 
         // TODO -
         //  is it better to check each of these as a separate test?

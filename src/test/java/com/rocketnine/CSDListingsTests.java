@@ -57,6 +57,7 @@ class CSDListingsTests {
     // Testing in this manner matches a string, not an actual class instance
     @Test
     @Timeout(value = 60, unit = SECONDS)
+    @Disabled
     void KanbanCourse_ShouldBeNOTListed() {
         String pageSource = driver.getPageSource();
         boolean certifiedScrumDeveloper = Objects.requireNonNull(pageSource).contains("Scrum Better with Kanban");

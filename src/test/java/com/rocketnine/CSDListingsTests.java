@@ -1,6 +1,7 @@
 package com.rocketnine;
 
 import org.junit.jupiter.api.*;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -56,7 +57,6 @@ class CSDListingsTests {
     // Testing in this manner matches a string, not an actual class instance
     @Test
     @Timeout(value = 60, unit = SECONDS)
-    @Disabled
     void KanbanCourse_ShouldBeNOTListed() {
         String pageSource = driver.getPageSource();
         boolean certifiedScrumDeveloper = Objects.requireNonNull(pageSource).contains("Scrum Better with Kanban");
@@ -91,6 +91,25 @@ class CSDListingsTests {
         // Will the test pass if there is hidden text with the magic phrases but no actual courses listed?
         // what if Scott has a lot of classes in the next weeks so mine don't show up?
 
+    }
+
+    @Test
+    @Timeout(value = 60, unit = SECONDS)
+    @Disabled
+    void Confirm_ACSD_appearsOn_SecondPage() {
+        // key off an attribute on page - data-js
+        // instead of thsi approach of locating a button by text
+
+        String pageSource = driver.getPageSource();
+
+        By.linkText(" Next ").findElement(driver).click();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
+        wait.until(ExpectedConditions.titleIs("Top-Notch Agile Training – Rocket Nine Solutions"));
+
+//        pageSource = driver.getPageSource();
+
+        boolean certifiedScrumDeveloper = Objects.requireNonNull(pageSource).contains("Advanced Certified Scrum Developer");
+        assertTrue(certifiedScrumDeveloper, "Could not locate Advanced Certified Scrum Developer");
     }
 
     //TODO - Additional test that there is a CSP-D on SA site
